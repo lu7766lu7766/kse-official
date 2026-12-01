@@ -1,0 +1,16 @@
+# Dependabot：每天檢查 LINE LIFF SDK 是否有新版本
+# LINE 會停用舊版 SDK（例如 2.31.1 以下在 LIFF 瀏覽器外無法登入），
+# 有新版時自動開 PR，合併後 Railway 會自動部署。
+version: 2
+updates:
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "daily"
+      time: "09:00"
+      timezone: "Asia/Taipei"
+    allow:
+      - dependency-name: "@line/liff"
+    open-pull-requests-limit: 2
+    commit-message:
+      prefix: "chore(deps)"
